@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RentLoop - Hyperlocal Rental</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
+
 <body>
     <nav class="navbar">
         <div class="nav-container">
@@ -18,32 +21,52 @@
                     <span class="logo-rent">Rent</span><span class="logo-loop">Loop</span>
                 </a>
                 <div class="city-selector">
-                    <svg class="icon-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <svg class="icon-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
                     <span>Pune</span>
-                    <svg class="icon-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg class="icon-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                    </svg>
                 </div>
             </div>
 
             <!-- Primary Navigation Links (Desktop) -->
             <ul class="nav-links">
                 <li><a href="#" class="nav-switcher active" data-view="home">Home</a></li>
-                <li><a href="#" class="nav-switcher" data-view="bounty">Bounty Board</a></li>
-                <li><a href="#" class="nav-switcher" data-view="rentals">My Rentals</a></li>
+                <li><a href="/bounty">Bounty Board</a></li>
+                <!-- <li><a href="#" class="nav-switcher" data-view="rentals">My Rentals</a></li> -->
             </ul>
 
             <!-- Center-Right: Search -->
             <div class="nav-search">
                 <div class="search-input-wrapper">
-                    <svg class="icon-search" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" placeholder="Search tools, cameras, bikes near you...">
+                    <svg class="icon-search" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="text" id="global-search" placeholder="Search tools, cameras, bikes near you...">
                 </div>
             </div>
 
             <!-- Right: Action Button -->
             <div class="nav-right">
-                <button class="btn-signin">Sign In</button>
+                <a href="/auth" class="btn-signin" id="nav-auth-btn"
+                    style="text-decoration: none; display: inline-flex; align-items: center;">Sign In</a>
                 <button class="mobile-menu-toggle" id="mobile-toggle">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
                 </button>
             </div>
         </div>
@@ -55,17 +78,26 @@
                     <span class="logo-rent">Rent</span><span class="logo-loop">Loop</span>
                 </div>
                 <button class="drawer-close" id="drawer-close">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
                 </button>
             </div>
             <ul class="drawer-links">
                 <li><a href="#" class="nav-switcher active" data-view="home">Home</a></li>
-                <li><a href="#" class="nav-switcher" data-view="bounty">Bounty Board</a></li>
-                <li><a href="#" class="nav-switcher" data-view="rentals">My Rentals</a></li>
+                <li><a href="/bounty">Bounty Board</a></li>
+                <!-- <li><a href="#" class="nav-switcher" data-view="rentals">My Rentals</a></li> -->
             </ul>
             <div class="drawer-search">
                 <div class="search-input-wrapper">
-                    <svg class="icon-search" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <svg class="icon-search" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
                     <input type="text" placeholder="Search items...">
                 </div>
             </div>
@@ -79,44 +111,91 @@
                 <h3 class="section-header">CATEGORIES</h3>
                 <ul class="category-list">
                     <li>
-                        <a href="#" class="category-item">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" x="3" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+                        <a href="#" class="category-item" data-category="Electronics">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" x="3" y="3" rx="2" />
+                                <line x1="8" x2="16" y1="21" y2="21" />
+                                <line x1="12" x2="12" y1="17" y2="21" />
+                            </svg>
                             <span>Electronics</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="category-item">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 7-3-3"/><path d="m15 13 3 3"/><path d="m21 21-4.3-4.3"/><path d="M18 11.6V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4.6"/><circle cx="11" cy="11" r="3"/></svg>
+                        <a href="#" class="category-item" data-category="Power Tools">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m21 7-3-3" />
+                                <path d="m15 13 3 3" />
+                                <path d="m21 21-4.3-4.3" />
+                                <path d="M18 11.6V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4.6" />
+                                <circle cx="11" cy="11" r="3" />
+                            </svg>
                             <span>Power Tools</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="category-item">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                        <a href="#" class="category-item" data-category="Cameras">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                                <circle cx="12" cy="13" r="3" />
+                            </svg>
                             <span>Cameras</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="category-item">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        <a href="#" class="category-item" data-category="Audio & Gear">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z" />
+                                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                            </svg>
                             <span>Audio & Gear</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="category-item">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
+                        <a href="#" class="category-item" data-category="Bikes & Cycles">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18.5" cy="17.5" r="3.5" />
+                                <circle cx="5.5" cy="17.5" r="3.5" />
+                                <circle cx="15" cy="5" r="1" />
+                                <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+                            </svg>
                             <span>Bikes & Cycles</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="category-item">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h10"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+                        <a href="#" class="category-item" data-category="Cars & Scooters">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h10" />
+                                <circle cx="7" cy="17" r="2" />
+                                <circle cx="17" cy="17" r="2" />
+                            </svg>
                             <span>Cars & Scooters</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" class="category-item active">
-                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                        <a href="#" class="category-item active" data-category="All">
+                            <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="7" height="7" x="3" y="3" rx="1" />
+                                <rect width="7" height="7" x="14" y="3" rx="1" />
+                                <rect width="7" height="7" x="14" y="14" rx="1" />
+                                <rect width="7" height="7" x="3" y="14" rx="1" />
+                            </svg>
                             <span>All Items</span>
                         </a>
                     </li>
@@ -147,12 +226,14 @@
 
                 <div class="marketplace-grid">
                     <h2 class="grid-heading">Available Near You (3 km)</h2>
-                    
+
+                    <!-- Row 1 -->
                     <div class="rental-grid">
                         <!-- Card 1 -->
-                        <div class="rental-card">
+                        <div class="rental-card" data-category="Cameras" style="margin-bottom:20px;">
                             <div class="product-image">
-                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=300" alt="Sony Alpha A6400">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=300"
+                                    alt="Sony Alpha A6400">
                             </div>
                             <h3 class="item-title">Sony Alpha A6400 Camera</h3>
                             <div class="price-row">
@@ -164,9 +245,10 @@
                         </div>
 
                         <!-- Card 2 -->
-                        <div class="rental-card">
+                        <div class="rental-card" data-category="Power Tools" style="margin-bottom:20px;">
                             <div class="product-image">
-                                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=300" alt="Bosch Cordless Drill">
+                                <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=300"
+                                    alt="Bosch Cordless Drill">
                             </div>
                             <h3 class="item-title">Bosch Cordless Drill 12V</h3>
                             <div class="price-row">
@@ -178,9 +260,10 @@
                         </div>
 
                         <!-- Card 3 -->
-                        <div class="rental-card">
+                        <div class="rental-card" data-category="Bikes & Cycles" style="margin-bottom:20px;">
                             <div class="product-image">
-                                <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=300" alt="Decathlon Geared Bicycle">
+                                <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=300"
+                                    alt="Decathlon Geared Bicycle">
                             </div>
                             <h3 class="item-title">Decathlon Geared Bicycle</h3>
                             <div class="price-row">
@@ -192,9 +275,10 @@
                         </div>
 
                         <!-- Card 4 -->
-                        <div class="rental-card">
+                        <div class="rental-card" data-category="Cars & Scooters" style="margin-bottom:20px;">
                             <div class="product-image">
-                                <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=300" alt="Honda Activa 6G">
+                                <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=300"
+                                    alt="Honda Activa 6G">
                             </div>
                             <h3 class="item-title">Honda Activa 6G</h3>
                             <div class="price-row">
@@ -205,394 +289,160 @@
                             <button class="btn-rent">Rent</button>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- BOUNTY BOARD VIEW -->
-            <div id="view-bounty" class="view-container">
-                <!-- Top Hero Banner -->
-                <div class="bounty-hero-card">
-                    <div class="bounty-hero-text">
-                        <h2>Can't find what you need? Post a Rental Bounty.</h2>
-                        <p>Neighbors within 3 km get notified and can list their idle gear for you immediately.</p>
-                    </div>
-                    <button class="btn-primary" id="btn-open-post-modal">+ Post a Request</button>
-                </div>
-
-                <!-- Filter & Urgency Strip -->
-                <div class="bounty-filter-strip">
-                    <div class="category-pills">
-                        <button class="filter-pill active">All Requests</button>
-                        <button class="filter-pill">Electronics</button>
-                        <button class="filter-pill">Power Tools</button>
-                        <button class="filter-pill">Cameras</button>
-                        <button class="filter-pill">Bikes & Cycles</button>
-                        <button class="filter-pill">Domains & Digital</button>
-                    </div>
-                    <div class="filter-dropdowns">
-                        <select class="bounty-select">
-                            <option>Within 3 km</option>
-                            <option>Within 5 km</option>
-                            <option>All Pune</option>
-                        </select>
-                        <select class="bounty-select">
-                            <option>Most Urgent</option>
-                            <option>Highest Budget</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Bounty Request Cards Grid -->
-                <div class="bounty-cards-grid" id="bounty-grid-container">
-                    <!-- Seed Request 1 -->
-                    <div class="bounty-card">
-                        <div class="bounty-card-top">
-                            <div class="bounty-badges">
-                                <span class="badge-category">Power Tools</span>
-                                <span class="badge-urgency urgent">Needed Today</span>
+                    <!-- Row 2 -->
+                    <div class="rental-grid">
+                        <!-- Card 5 -->
+                        <div class="rental-card" data-category="Electronics" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&q=80&w=300"
+                                    alt="PlayStation 5 Console">
                             </div>
-                            <span class="bounty-location">0.9 km • Kothrud, Pune</span>
-                        </div>
-                        <h3 class="bounty-card-title">Bosch Impact Drill + Masonry Bits for 2 Days</h3>
-                        <p class="bounty-card-desc">Mounting wall shelves this Saturday afternoon. Will pick up locally and pay full escrow deposit.</p>
-                        <div class="bounty-offer-box">
-                            <div class="offer-rate">₹300<span class="per-day">/day</span> • <span style="font-weight: 500; color: var(--slate-600);">2 Days (Sat–Sun)</span></div>
-                            <div class="offer-escrow">Up to ₹1,500 Escrow</div>
-                        </div>
-                        <div class="bounty-card-footer">
-                            <div class="requester-info">
-                                <span>Posted by Rohan M.</span>
-                                <span class="kyc-badge">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--emerald);"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Verified KYC
-                                </span>
+                            <h3 class="item-title">Sony PlayStation 5 + 2 DualSense</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹650<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹3,000 Escrow</span>
                             </div>
-                            <button class="btn-primary btn-fulfill" data-item="Bosch Impact Drill + Masonry Bits">Fulfill Request</button>
+                            <p class="metadata">0.6 km • Wakad, Pune</p>
+                            <button class="btn-rent">Rent</button>
+                        </div>
+
+                        <!-- Card 6 -->
+                        <div class="rental-card" data-category="Audio & Gear" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&q=80&w=300"
+                                    alt="JBL PartyBox Speaker">
+                            </div>
+                            <h3 class="item-title">JBL PartyBox 110 Portable Speaker</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹450<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹1,500 Escrow</span>
+                            </div>
+                            <p class="metadata">1.4 km • Viman Nagar, Pune</p>
+                            <button class="btn-rent">Rent</button>
+                        </div>
+
+                        <!-- Card 7 -->
+                        <div class="rental-card" data-category="Cameras" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&q=80&w=300"
+                                    alt="DJI Mini 3 Pro Drone">
+                            </div>
+                            <h3 class="item-title">DJI Mini 3 Pro 4K Drone</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹1,100<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹3,500 Escrow</span>
+                            </div>
+                            <p class="metadata">1.9 km • Koregaon Park, Pune</p>
+                            <button class="btn-rent">Rent</button>
+                        </div>
+
+                        <!-- Card 8 -->
+                        <div class="rental-card" data-category="Power Tools" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=300"
+                                    alt="Soldering & Multimeter Kit">
+                            </div>
+                            <h3 class="item-title">Soldering Station + Digital Multimeter</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹150<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹800 Escrow</span>
+                            </div>
+                            <p class="metadata">0.9 km • Karve Nagar, Pune</p>
+                            <button class="btn-rent">Rent</button>
                         </div>
                     </div>
 
-                    <!-- Seed Request 2 -->
-                    <div class="bounty-card">
-                        <div class="bounty-card-top">
-                            <div class="bounty-badges">
-                                <span class="badge-category">Cameras</span>
-                                <span class="badge-urgency weekend">This Weekend</span>
+                    <!-- Row 3 -->
+                    <div class="rental-grid">
+                        <!-- Card 9 -->
+                        <div class="rental-card" data-category="Electronics" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=300"
+                                    alt="BenQ 1080p Projector">
                             </div>
-                            <span class="bounty-location">1.4 km • Baner, Pune</span>
-                        </div>
-                        <h3 class="bounty-card-title">DJI Gimbal (Osmo Mobile or Ronin SC)</h3>
-                        <p class="bounty-card-desc">Need a stabilized gimbal for a family function shoot over the weekend. High care guaranteed.</p>
-                        <div class="bounty-offer-box">
-                            <div class="offer-rate">₹650<span class="per-day">/day</span> • <span style="font-weight: 500; color: var(--slate-600);">3 Days</span></div>
-                            <div class="offer-escrow">Up to ₹2,000 Escrow</div>
-                        </div>
-                        <div class="bounty-card-footer">
-                            <div class="requester-info">
-                                <span>Posted by Sneha K.</span>
-                                <span class="kyc-badge">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--emerald);"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Verified KYC
-                                </span>
+                            <h3 class="item-title">BenQ Full HD Home Cinema Projector</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹550<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹2,000 Escrow</span>
                             </div>
-                            <button class="btn-primary btn-fulfill" data-item="DJI Gimbal (Osmo Mobile or Ronin SC)">Fulfill Request</button>
+                            <p class="metadata">1.7 km • Bavdhan, Pune</p>
+                            <button class="btn-rent">Rent</button>
                         </div>
-                    </div>
 
-                    <!-- Seed Request 3 -->
-                    <div class="bounty-card">
-                        <div class="bounty-card-top">
-                            <div class="bounty-badges">
-                                <span class="badge-category">Electronics</span>
-                                <span class="badge-urgency urgent">Urgent • 4 hrs</span>
+                        <!-- Card 10 -->
+                        <div class="rental-card" data-category="Audio & Gear" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=300"
+                                    alt="Rode Podcast Mic">
                             </div>
-                            <span class="bounty-location">1.1 km • Aundh, Pune</span>
-                        </div>
-                        <h3 class="bounty-card-title">ESP32-CAM + Jumper Wires Kit</h3>
-                        <p class="bounty-card-desc">College project submission today. Need this specific dev kit urgently for 5 days.</p>
-                        <div class="bounty-offer-box">
-                            <div class="offer-rate">₹150<span class="per-day">/day</span> • <span style="font-weight: 500; color: var(--slate-600);">5 Days</span></div>
-                            <div class="offer-escrow">Up to ₹800 Escrow</div>
-                        </div>
-                        <div class="bounty-card-footer">
-                            <div class="requester-info">
-                                <span>Posted by Siddharth P.</span>
-                                <span class="kyc-badge">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--emerald);"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Verified KYC
-                                </span>
+                            <h3 class="item-title">Rode PodMic + Audio Interface Kit</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹350<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹1,200 Escrow</span>
                             </div>
-                            <button class="btn-primary btn-fulfill" data-item="ESP32-CAM + Jumper Wires Kit">Fulfill Request</button>
+                            <p class="metadata">1.1 km • Shivajinagar, Pune</p>
+                            <button class="btn-rent">Rent</button>
                         </div>
-                    </div>
 
-                    <!-- Seed Request 4 -->
-                    <div class="bounty-card">
-                        <div class="bounty-card-top">
-                            <div class="bounty-badges">
-                                <span class="badge-category">Domains & Digital</span>
-                                <span class="badge-urgency flexible">Flexible</span>
+                        <!-- Card 11 -->
+                        <div class="rental-card" data-category="Bikes & Cycles" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&q=80&w=300"
+                                    alt="Firefox Mountain Bike">
                             </div>
-                            <span class="bounty-location">Digital • Pune</span>
-                        </div>
-                        <h3 class="bounty-card-title">Short .in Tech/Startup Domain (DNS Lease)</h3>
-                        <p class="bounty-card-desc">Looking to lease a tech-oriented .in domain for a MVP launch experiment for 1 month.</p>
-                        <div class="bounty-offer-box">
-                            <div class="offer-rate">₹1,200<span class="per-day">/month</span> • <span style="font-weight: 500; color: var(--slate-600);">1 Month</span></div>
-                            <div class="offer-escrow">Escrow Protected</div>
-                        </div>
-                        <div class="bounty-card-footer">
-                            <div class="requester-info">
-                                <span>Posted by Ananya D.</span>
-                                <span class="kyc-badge">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--emerald);"><polyline points="20 6 9 17 4 12"/></svg>
-                                    Verified KYC
-                                </span>
+                            <h3 class="item-title">Firefox Bad Attitude 29T MTB</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹180<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹1,500 Escrow</span>
                             </div>
-                            <button class="btn-primary btn-fulfill" data-item="Short .in Tech/Startup Domain">Fulfill Request</button>
+                            <p class="metadata">2.3 km • Pashan, Pune</p>
+                            <button class="btn-rent">Rent</button>
+                        </div>
+
+                        <!-- Card 12 -->
+                        <div class="rental-card" data-category="Cars & Scooters" style="margin-bottom:20px;">
+                            <div class="product-image">
+                                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&q=80&w=300"
+                                    alt="Royal Enfield Classic 350">
+                            </div>
+                            <h3 class="item-title">Royal Enfield Classic 350</h3>
+                            <div class="price-row">
+                                <span class="daily-rate">₹950<span class="per-day">/day</span></span>
+                                <span class="escrow-badge">₹3,000 Escrow</span>
+                            </div>
+                            <p class="metadata">2.5 km • Hinjewadi, Pune</p>
+                            <button class="btn-rent">Rent</button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- MY RENTALS DASHBOARD VIEW -->
-            <div id="view-rentals" class="view-container">
-                <!-- Top Summary Stats Row -->
-                <div class="rentals-stats-row">
-                    <div class="stat-card">
-                        <div class="stat-label">Active Rentals</div>
-                        <div class="stat-value" id="kpi-active-count">2 Ongoing</div>
-                        <div class="stat-sub">1 pickup due today</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Locked in Escrow</div>
-                        <div class="stat-value" id="kpi-escrow-amount">₹3,000</div>
-                        <div class="stat-badge-teal">100% Refundable on Return</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-label">Earnings This Month</div>
-                        <div class="stat-value">₹2,450</div>
-                        <div class="stat-sub">From 3 completed lendings</div>
-                    </div>
-                </div>
-
-                <!-- Sub-Navigation Tabs -->
-                <div class="rentals-tabs-bar">
-                    <button class="rental-tab-btn active" data-tab="renting">Items I'm Renting (2)</button>
-                    <button class="rental-tab-btn" data-tab="lending">Items I'm Lending (2)</button>
-                    <button class="rental-tab-btn" data-tab="history">Past History (3)</button>
-                </div>
-
-                <!-- Tab Content: Items I'm Renting -->
-                <div class="rental-tab-pane active" id="pane-renting">
-                    <!-- Rental Card 1 -->
-                    <div class="rental-mgmt-card" id="rental-card-1" data-id="1">
-                        <div class="mgmt-thumb">
-                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=200" alt="Sony Alpha A6400">
-                        </div>
-                        <div class="mgmt-details">
-                            <div class="mgmt-status-row">
-                                <span class="badge-urgency weekend" id="status-badge-1">Active • Due 07 Dec</span>
-                            </div>
-                            <h3 class="mgmt-title">Sony Alpha A6400 Camera</h3>
-                            <p class="mgmt-meta">Owner: Vikram S. • 0.8 km • Aundh, Pune</p>
-                            <div class="mgmt-breakdown-box">
-                                <div class="mgmt-dates">05 Dec – 07 Dec (2 Days)</div>
-                                <div class="mgmt-cost">Rent: ₹1,600 (Paid) • Escrow Deposit: <span id="escrow-text-1">₹1,500 (Held Safely)</span></div>
-                            </div>
-                        </div>
-                        <div class="mgmt-actions">
-                            <button class="btn-primary btn-verify-return" data-id="1" data-item="Sony Alpha A6400 Camera" data-escrow="1500">Verify Return & Release Escrow</button>
-                            <button class="btn-outline">Before/After Photos</button>
-                        </div>
-                    </div>
-
-                    <!-- Rental Card 2 -->
-                    <div class="rental-mgmt-card" id="rental-card-2" data-id="2">
-                        <div class="mgmt-thumb">
-                            <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=200" alt="Bosch Cordless Drill">
-                        </div>
-                        <div class="mgmt-details">
-                            <div class="mgmt-status-row">
-                                <span class="badge-urgency urgent" id="status-badge-2">Awaiting Pickup OTP</span>
-                            </div>
-                            <h3 class="mgmt-title">Bosch Cordless Drill 12V</h3>
-                            <p class="mgmt-meta">Owner: Rajesh M. • 1.2 km • Baner, Pune</p>
-                            <div class="mgmt-breakdown-box">
-                                <div class="mgmt-dates">05 Dec – 08 Dec (3 Days)</div>
-                                <div class="mgmt-cost">Rent: ₹750 (Paid) • Escrow Deposit: ₹1,500 (Held Safely)</div>
-                            </div>
-                        </div>
-                        <div class="mgmt-actions">
-                            <button class="btn-primary btn-show-otp" data-id="2" data-item="Bosch Cordless Drill 12V">Show Pickup OTP</button>
-                            <button class="btn-outline">Before/After Photos</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tab Content: Items I'm Lending -->
-                <div class="rental-tab-pane" id="pane-lending">
-                    <div class="rental-mgmt-card">
-                        <div class="mgmt-thumb">
-                            <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&q=80&w=200" alt="Decathlon Bicycle">
-                        </div>
-                        <div class="mgmt-details">
-                            <div class="mgmt-status-row">
-                                <span class="badge-urgency weekend">Rented Out • Returns Today</span>
-                            </div>
-                            <h3 class="mgmt-title">Decathlon Geared Bicycle</h3>
-                            <p class="mgmt-meta">Renter: Amit K. • 1.5 km • Kothrud, Pune</p>
-                            <div class="mgmt-breakdown-box">
-                                <div class="mgmt-dates">Return due: Today, 6:00 PM</div>
-                                <div class="mgmt-cost">Earning: ₹360 • Buyer Escrow Locked: ₹1,500</div>
-                            </div>
-                        </div>
-                        <div class="mgmt-actions">
-                            <button class="btn-primary">Verify Dropoff & Complete</button>
-                            <button class="btn-outline">Chat with Renter</button>
-                        </div>
-                    </div>
-
-                    <div class="rental-mgmt-card">
-                        <div class="mgmt-thumb">
-                            <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&q=80&w=200" alt="Honda Activa 6G">
-                        </div>
-                        <div class="mgmt-details">
-                            <div class="mgmt-status-row">
-                                <span class="badge-urgency flexible">Listed & Available</span>
-                            </div>
-                            <h3 class="mgmt-title">Honda Activa 6G</h3>
-                            <p class="mgmt-meta">Kalyani Nagar, Pune • 0 active requests</p>
-                            <div class="mgmt-breakdown-box">
-                                <div class="mgmt-dates">Rate: ₹500/day</div>
-                                <div class="mgmt-cost">Escrow Requirement: ₹2,000</div>
-                            </div>
-                        </div>
-                        <div class="mgmt-actions">
-                            <button class="btn-outline" style="width: 100%;">Manage Listing</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tab Content: Past History -->
-                <div class="rental-tab-pane" id="pane-history">
-                    <div class="rental-mgmt-card">
-                        <div class="mgmt-thumb">
-                            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&q=80&w=200" alt="GoPro Hero 11">
-                        </div>
-                        <div class="mgmt-details">
-                            <div class="mgmt-status-row">
-                                <span class="badge-urgency flexible" style="background: #E0F2FE; color: #0369A1;">Completed • Escrow ₹2,000 Refunded</span>
-                            </div>
-                            <h3 class="mgmt-title">GoPro Hero 11 Black</h3>
-                            <p class="mgmt-meta">Owner: Sameer T. • 0.6 km • Karve Nagar, Pune</p>
-                            <div class="mgmt-breakdown-box">
-                                <div class="mgmt-dates">28 Nov – 30 Nov (2 Days)</div>
-                                <div class="mgmt-cost">Total Paid: ₹1,800 • Status: Successfully Returned</div>
-                            </div>
-                        </div>
-                        <div class="mgmt-actions">
-                            <button class="btn-outline" style="width: 100%;">View Receipt</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            
+        </main>
         </main>
     </div>
 
     <!-- Floating Action Button for Mobile -->
     <button class="fab-ai-snap">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/><path d="M12 13v.01"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+            <path d="M12 13v.01" />
+        </svg>
     </button>
 
-    <!-- Post Request Modal -->
-    <div class="modal-overlay" id="post-modal">
-        <div class="modal-dialog">
-            <div class="modal-header">
-                <h3>Post Rental Bounty</h3>
-                <button class="modal-close" id="post-modal-close">&times;</button>
-            </div>
-            <form id="post-bounty-form" class="modal-form">
-                <div class="form-group">
-                    <label>Item Title</label>
-                    <input type="text" id="bounty-title-input" placeholder="e.g. Sony Mirrorless Camera" required>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Category</label>
-                        <select id="bounty-cat-input">
-                            <option>Power Tools</option>
-                            <option>Cameras</option>
-                            <option>Electronics</option>
-                            <option>Bikes & Cycles</option>
-                            <option>Domains & Digital</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Locality in Pune</label>
-                        <input type="text" id="bounty-loc-input" placeholder="e.g. Kothrud, Pune" required>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Daily Budget (₹)</label>
-                        <input type="number" id="bounty-budget-input" placeholder="500" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Duration</label>
-                        <input type="text" id="bounty-duration-input" placeholder="e.g. 2 Days" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Max Escrow (₹)</label>
-                    <input type="number" id="bounty-escrow-input" placeholder="1500" required>
-                </div>
-                <div class="form-group">
-                    <label>Requirement Notes</label>
-                    <textarea id="bounty-notes-input" rows="3" placeholder="Describe what you need it for..." required></textarea>
-                </div>
-                <button type="submit" class="btn-primary full-width">Publish Bounty</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Fulfill Request Modal -->
-    <div class="modal-overlay" id="fulfill-modal">
-        <div class="modal-dialog">
-            <div class="modal-header">
-                <h3>Fulfill Rental Request</h3>
-                <button class="modal-close" id="fulfill-modal-close">&times;</button>
-            </div>
-            <form id="fulfill-form" class="modal-form">
-                <p id="fulfill-item-target" style="font-size: 14px; font-weight: 600; color: var(--slate-700); margin-bottom: 16px;"></p>
-                <div class="form-group">
-                    <label>Your Item Condition</label>
-                    <select required>
-                        <option>Brand New / Mint</option>
-                        <option>Excellent Working Condition</option>
-                        <option>Good / Gently Used</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Your Pickup Locality in Pune</label>
-                    <input type="text" placeholder="e.g. Baner, Pune" required>
-                </div>
-                <div class="form-group">
-                    <label>Message to Requester</label>
-                    <textarea rows="3" placeholder="I have this ready for pickup today..."></textarea>
-                </div>
-                <button type="submit" class="btn-primary full-width">Send Offer to Requester</button>
-            </form>
-        </div>
-    </div>
-
     <!-- Handover OTP Modal -->
-    <div class="modal-overlay" id="otp-modal">
+    <div class="modal-overlay" id="otp-modal" style="display: none;">
         <div class="modal-dialog" style="text-align: center;">
             <div class="modal-header">
                 <h3>Pickup Handover Verification</h3>
                 <button class="modal-close" id="otp-modal-close">&times;</button>
             </div>
-            <p style="font-size: 13px; color: var(--slate-600); margin-bottom: 20px;">Show this 4-digit secure OTP to the owner during item handover to activate your rental and escrow protection.</p>
+            <p style="font-size: 13px; color: var(--slate-600); margin-bottom: 20px;">Show this 4-digit secure OTP to
+                the owner during item handover to activate your rental and escrow protection.</p>
             <div class="otp-box">7394</div>
             <p style="font-size: 12px; color: var(--slate-500); margin: 16px 0;">OTP valid for next 15 minutes</p>
             <button class="btn-primary full-width" id="btn-simulate-handover">Simulate Handover Confirmed</button>
@@ -600,41 +450,50 @@
     </div>
 
     <!-- Return Verification & Escrow Release Modal -->
-    <div class="modal-overlay" id="return-modal">
+    <div class="modal-overlay" id="return-modal" style="display: none;">
         <div class="modal-dialog">
             <div class="modal-header">
                 <h3>Return Verification & Escrow Release</h3>
                 <button class="modal-close" id="return-modal-close">&times;</button>
             </div>
             <form id="return-form" class="modal-form">
-                <p id="return-item-title" style="font-size: 14px; font-weight: 700; color: var(--slate-900); margin-bottom: 12px;"></p>
+                <p id="return-item-title"
+                    style="font-size: 14px; font-weight: 700; color: var(--slate-900); margin-bottom: 12px;"></p>
                 <div class="comparison-grid">
                     <div class="photo-check-box">
                         <span class="photo-label">Pickup Condition</span>
                         <div class="photo-placeholder">
-                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=150" alt="Pickup">
+                            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=150"
+                                alt="Pickup">
                         </div>
                     </div>
                     <div class="photo-check-box">
                         <span class="photo-label">Return Photo (Live)</span>
                         <div class="photo-placeholder uploaded">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--emerald);"><polyline points="20 6 9 17 4 12"/></svg>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                style="color: var(--emerald);">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
                             <span style="font-size: 11px; font-weight: 600; color: var(--emerald);">Verified OK</span>
                         </div>
                     </div>
                 </div>
                 <div class="form-group" style="margin-top: 12px;">
                     <label>Condition Inspection Note</label>
-                    <textarea rows="2" readonly>Item inspected. Zero scratches or functional defects found. Ready to release escrow.</textarea>
+                    <textarea rows="2"
+                        readonly>Item inspected. Zero scratches or functional defects found. Ready to release escrow.</textarea>
                 </div>
-                <button type="submit" class="btn-primary full-width">Confirm Undamaged Return & Release ₹1,500 Escrow</button>
+                <button type="submit" class="btn-primary full-width">Confirm Undamaged Return & Release ₹1,500
+                    Escrow</button>
             </form>
         </div>
     </div>
 
     <!-- Toast Notification -->
-    <div class="toast-notification" id="toast">Offer Sent! Requester Notified</div>
+    <div class="toast-notification" id="toast" style="display: none;">Action Completed</div>
 
     <script src="{{ url_for('static', filename='js/navbar.js') }}"></script>
 </body>
+
 </html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bounty Board • RentLoop Pune</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bounty.css') }}">
+</head>
+
+<body>
+    <!-- Top Navbar (Matches index.html) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="/" class="logo">
+                    <span class="logo-rent">Rent</span><span class="logo-loop">Loop</span>
+                </a>
+                <div class="city-selector">
+                    <svg class="icon-pin" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
+                    <span>Pune</span>
+                </div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/bounty" class="active">Bounty Board</a></li>
+                <!-- <li><a href="/#rentals">My Rentals</a></li> -->
+            </ul>
+
+            <div class="nav-search">
+                <div class="search-input-wrapper">
+                    <svg class="icon-search" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="text" id="bounty-search-input" placeholder="Search neighbor rental requests...">
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <a href="/auth" class="btn-signin" id="nav-auth-btn" style="text-decoration: none; display: inline-flex; align-items: center;">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Bounty Board Container -->
+    <main class="bounty-page-container">
+        <!-- Hero Banner -->
+        <div class="bounty-hero-card">
+            <div class="bounty-hero-text">
+                <span class="hero-eyebrow">HYPERLOCAL REVERSE MARKETPLACE</span>
+                <h1>Can't find what you need? Post a Rental Bounty.</h1>
+                <p>Neighbors within 3 km in Pune get notified and can lend their idle gear to you immediately with escrow protection.</p>
+            </div>
+            <button type="button" class="btn-primary hero-cta-btn" id="btn-open-post-modal">+ Post a Request</button>
+        </div>
+
+        <!-- Filter & Sort Strip -->
+        <div class="bounty-filter-strip">
+            <div class="category-pills" id="bounty-category-pills">
+                <button type="button" class="filter-pill active" data-cat="All">All Requests</button>
+                <button type="button" class="filter-pill" data-cat="Power Tools">Power Tools</button>
+                <button type="button" class="filter-pill" data-cat="Cameras">Cameras</button>
+                <button type="button" class="filter-pill" data-cat="Electronics">Electronics</button>
+                <button type="button" class="filter-pill" data-cat="Bikes & Cycles">Bikes & Cycles</button>
+                <button type="button" class="filter-pill" data-cat="Domains & Digital">Domains & Digital</button>
+            </div>
+
+            <div class="filter-dropdowns">
+                <select class="bounty-select" id="filter-distance">
+                    <option value="all">All Pune</option>
+                    <option value="3" selected>Within 3 km</option>
+                    <option value="5">Within 5 km</option>
+                </select>
+                <select class="bounty-select" id="sort-bounties">
+                    <option value="urgent">Most Urgent</option>
+                    <option value="budget">Highest Daily Budget</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Bounty Cards Grid -->
+        <div class="bounty-cards-grid" id="bounty-grid-container">
+            <!-- Card 1 -->
+            <div class="bounty-card" data-cat="Power Tools" data-distance="0.9" data-budget="300" data-urgency="1">
+                <div class="bounty-card-top">
+                    <div class="bounty-badges">
+                        <span class="badge-category">Power Tools</span>
+                        <span class="badge-urgency urgent">Needed Today</span>
+                    </div>
+                    <span class="bounty-location">0.9 km • Kothrud, Pune</span>
+                </div>
+                <h3 class="bounty-card-title">Bosch Impact Drill + Masonry Bits for 2 Days</h3>
+                <p class="bounty-card-desc">Mounting wall shelves this Saturday afternoon. Will pick up locally and pay full escrow deposit.</p>
+                <div class="bounty-offer-box">
+                    <div class="offer-rate">₹300<span class="per-day">/day</span> • <span class="offer-dur">2 Days (Sat–Sun)</span></div>
+                    <div class="offer-escrow">Up to ₹1,500 Escrow</div>
+                </div>
+                <div class="bounty-card-footer">
+                    <div class="requester-info">
+                        <span>Posted by Rohan M.</span>
+                        <span class="kyc-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Verified KYC
+                        </span>
+                    </div>
+                    <button type="button" class="btn-primary btn-fulfill" data-item="Bosch Impact Drill + Masonry Bits">Fulfill Request</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bounty-card" data-cat="Cameras" data-distance="1.4" data-budget="650" data-urgency="2">
+                <div class="bounty-card-top">
+                    <div class="bounty-badges">
+                        <span class="badge-category">Cameras</span>
+                        <span class="badge-urgency weekend">This Weekend</span>
+                    </div>
+                    <span class="bounty-location">1.4 km • Baner, Pune</span>
+                </div>
+                <h3 class="bounty-card-title">DJI Gimbal (Osmo Mobile or Ronin SC)</h3>
+                <p class="bounty-card-desc">Need a stabilized gimbal for a family function shoot over the weekend. High care guaranteed.</p>
+                <div class="bounty-offer-box">
+                    <div class="offer-rate">₹650<span class="per-day">/day</span> • <span class="offer-dur">3 Days</span></div>
+                    <div class="offer-escrow">Up to ₹2,000 Escrow</div>
+                </div>
+                <div class="bounty-card-footer">
+                    <div class="requester-info">
+                        <span>Posted by Sneha K.</span>
+                        <span class="kyc-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Verified KYC
+                        </span>
+                    </div>
+                    <button type="button" class="btn-primary btn-fulfill" data-item="DJI Gimbal (Osmo Mobile or Ronin SC)">Fulfill Request</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bounty-card" data-cat="Electronics" data-distance="1.1" data-budget="150" data-urgency="1">
+                <div class="bounty-card-top">
+                    <div class="bounty-badges">
+                        <span class="badge-category">Electronics</span>
+                        <span class="badge-urgency urgent">Urgent • 4 hrs</span>
+                    </div>
+                    <span class="bounty-location">1.1 km • Aundh, Pune</span>
+                </div>
+                <h3 class="bounty-card-title">ESP32-CAM + Jumper Wires Kit</h3>
+                <p class="bounty-card-desc">College project submission today. Need this specific dev kit urgently for 5 days.</p>
+                <div class="bounty-offer-box">
+                    <div class="offer-rate">₹150<span class="per-day">/day</span> • <span class="offer-dur">5 Days</span></div>
+                    <div class="offer-escrow">Up to ₹800 Escrow</div>
+                </div>
+                <div class="bounty-card-footer">
+                    <div class="requester-info">
+                        <span>Posted by Siddharth P.</span>
+                        <span class="kyc-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Verified KYC
+                        </span>
+                    </div>
+                    <button type="button" class="btn-primary btn-fulfill" data-item="ESP32-CAM + Jumper Wires Kit">Fulfill Request</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="bounty-card" data-cat="Domains & Digital" data-distance="0.0" data-budget="1200" data-urgency="3">
+                <div class="bounty-card-top">
+                    <div class="bounty-badges">
+                        <span class="badge-category">Domains & Digital</span>
+                        <span class="badge-urgency flexible">Flexible</span>
+                    </div>
+                    <span class="bounty-location">Digital • Pune</span>
+                </div>
+                <h3 class="bounty-card-title">Short .in Tech/Startup Domain (DNS Lease)</h3>
+                <p class="bounty-card-desc">Looking to lease a tech-oriented .in domain for an MVP launch experiment for 1 month.</p>
+                <div class="bounty-offer-box">
+                    <div class="offer-rate">₹1,200<span class="per-day">/month</span> • <span class="offer-dur">1 Month</span></div>
+                    <div class="offer-escrow">Escrow Protected</div>
+                </div>
+                <div class="bounty-card-footer">
+                    <div class="requester-info">
+                        <span>Posted by Ananya D.</span>
+                        <span class="kyc-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Verified KYC
+                        </span>
+                    </div>
+                    <button type="button" class="btn-primary btn-fulfill" data-item="Short .in Tech/Startup Domain">Fulfill Request</button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="bounty-card" data-cat="Bikes & Cycles" data-distance="2.2" data-budget="200" data-urgency="2">
+                <div class="bounty-card-top">
+                    <div class="bounty-badges">
+                        <span class="badge-category">Bikes & Cycles</span>
+                        <span class="badge-urgency weekend">Sunday Morning</span>
+                    </div>
+                    <span class="bounty-location">2.2 km • Bavdhan, Pune</span>
+                </div>
+                <h3 class="bounty-card-title">Geared Hybrid Cycle + Helmet for Pashan Ride</h3>
+                <p class="bounty-card-desc">Friend visiting Pune for the weekend; need a well-maintained geared cycle for Sunday 6 AM – 11 AM.</p>
+                <div class="bounty-offer-box">
+                    <div class="offer-rate">₹200<span class="per-day">/day</span> • <span class="offer-dur">1 Day</span></div>
+                    <div class="offer-escrow">Up to ₹1,500 Escrow</div>
+                </div>
+                <div class="bounty-card-footer">
+                    <div class="requester-info">
+                        <span>Posted by Karthik N.</span>
+                        <span class="kyc-badge">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            Verified KYC
+                        </span>
+                    </div>
+                    <button type="button" class="btn-primary btn-fulfill" data-item="Geared Hybrid Cycle + Helmet">Fulfill Request</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post Request Modal -->
+    <div class="modal-overlay" id="post-modal" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Post a Rental Bounty</h3>
+                <button type="button" class="modal-close" id="post-modal-close">&times;</button>
+            </div>
+            <form id="post-bounty-form" class="modal-form">
+                <div class="form-group">
+                    <label>What do you need?</label>
+                    <input type="text" id="bounty-title-input" placeholder="e.g. Sony Mirrorless Camera + 50mm Lens" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="bounty-cat-input">
+                            <option value="Power Tools">Power Tools</option>
+                            <option value="Cameras">Cameras</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Bikes & Cycles">Bikes & Cycles</option>
+                            <option value="Domains & Digital">Domains & Digital</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Locality in Pune</label>
+                        <input type="text" id="bounty-loc-input" placeholder="e.g. Kothrud, Pune" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Daily Offer (₹)</label>
+                        <input type="number" id="bounty-budget-input" placeholder="400" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <input type="text" id="bounty-duration-input" placeholder="e.g. 2 Days" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Max Escrow (₹)</label>
+                        <input type="number" id="bounty-escrow-input" placeholder="1500" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Urgency</label>
+                        <select id="bounty-urgency-input">
+                            <option value="urgent">Needed Today</option>
+                            <option value="weekend">This Weekend</option>
+                            <option value="flexible">Flexible</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Requirement Notes</label>
+                    <textarea id="bounty-notes-input" rows="3" placeholder="Mention pickup timing, accessories needed, etc..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Publish Bounty to Neighbors</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fulfill Request Modal -->
+    <div class="modal-overlay" id="fulfill-modal" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>Fulfill Rental Request</h3>
+                <button type="button" class="modal-close" id="fulfill-modal-close">&times;</button>
+            </div>
+            <form id="fulfill-form" class="modal-form">
+                <p id="fulfill-item-target" class="fulfill-target-banner"></p>
+                <div class="form-group">
+                    <label>Your Item Condition</label>
+                    <select required>
+                        <option>Brand New / Mint</option>
+                        <option>Excellent Working Condition</option>
+                        <option>Good / Gently Used</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Pickup Locality in Pune</label>
+                    <input type="text" placeholder="e.g. Baner, Pune" required>
+                </div>
+                <div class="form-group">
+                    <label>Message to Requester</label>
+                    <textarea rows="3" placeholder="I have this item ready for handover today..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Send Offer to Requester</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toast" style="display: none;">Action Completed</div>
+
+    <script src="{{ url_for('static', filename='js/bounty.js') }}"></script>
+</body>
+
+</html>
